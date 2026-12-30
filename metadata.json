@@ -1,0 +1,8 @@
+{
+  "name": "Remix Graphic Designer Portfolio Template",
+  "description": "Custom graphic designer portfolio template with project carousel, 5 interactive case studies, studio profile, and postcard contact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

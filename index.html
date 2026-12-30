@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10100f" />
+    <meta
+      name="description"
+      content="Studio Dynasty — Where vision becomes legacy. Independent creative studio of Shujan Bikash Tripura in Khagrachari, Bangladesh, working worldwide."
+    />
+    <meta property="og:title" content="Studio Dynasty — Where Vision Becomes Legacy" />
+    <meta
+      property="og:description"
+      content="We build distinctive brands, thoughtful digital experiences, YouTube systems, and creative content from Khagrachari, Bangladesh — working worldwide."
+    />
+    <meta property="og:image" content="/src/assets/images/dynasty_spread_1797708346722.jpg" />
+    <title>Studio Dynasty — Where Vision Becomes Legacy</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62.5..125,100..900&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      const ASSET_BASE = '/src/assets/images/'
+      try {
+        const savedTheme = localStorage.getItem('sd-theme')
+        document.documentElement.dataset.theme = savedTheme === 'light' ? 'light' : 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <script defer src="letters.js"></script>
+    <link rel="stylesheet" href="spreads.css" />
+    <link rel="stylesheet" href="proofs.css" />
+    <link rel="stylesheet" href="editorial.css" />
+    <link rel="stylesheet" href="grids.css" />
+    <script defer src="grids.js"></script>
+    <script defer src="editorial.js"></script>
+    <script defer src="projects.js"></script>
+    <script defer src="proofs.js"></script>
+    <script defer src="spreads.js"></script>
+    <script defer src="portfolio.js"></script>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true" hidden></div>
+    <header>
+      <a href="#work" class="brand">
+        <img src="mark.svg" alt="" width="54" height="54" />
+        <span>Studio Dynasty<br />Where vision becomes legacy</span>
+      </a>
+      <div class="location" aria-live="off">
+        <span class="loc-row">
+          Khagrachari
+          <svg class="bd-flag" viewBox="0 0 20 12" width="20" height="12" role="img" aria-label="Bangladesh flag"><rect width="20" height="12" fill="#006a4e"/><circle cx="9" cy="6" r="4" fill="#f42a41"/></svg>
+          <span class="loc-sep" aria-hidden="true">·</span>
+          <span class="clock" aria-hidden="true"></span>
+          <time class="live-time"></time>
+        </span>
+        <span class="live-date"><span data-live-greeting class="live-greeting"></span><span class="live-date-sep" aria-hidden="true"> · </span><span class="live-date-text"></span><span data-header-temp class="live-temp-chip"></span></span>
+      </div>
+      <nav aria-label="Main">
+        <a href="#work">Work</a><a href="#services" class="nav-sub" data-jump="services">Services</a><a href="#weather" class="nav-sub" data-jump="weather">Weather</a><a href="#about">About</a><a href="#contact">Contact <span class="up"></span></a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span>Light</span>
+        </button>
+      </nav>
+    </header>
+    <main tabindex="-1">
+      <noscript
+        ><h1>Studio Dynasty</h1>
+        Turn on JavaScript to view the full portfolio.</noscript
+      >
+    </main>
+    <dialog aria-label="Project photographs">
+      <div class="dialog-top"><span class="zoom-count"></span><button data-close>Close ×</button></div>
+      <img alt="" crossorigin="anonymous" />
+      <div class="dialog-bottom">
+        <button data-photo="-1" aria-label="Previous photograph">←</button>
+        <span role="status"></span>
+        <button data-photo="1" aria-label="Next photograph">→</button>
+      </div>
+    </dialog>
+  </body>
+</html>
