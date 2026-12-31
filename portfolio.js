@@ -337,6 +337,7 @@ function clock() {
   document.querySelectorAll('[data-live-datetime]').forEach((el) => {
     el.textContent = `${greeting} · ${date} · ${time} BST`
   })
+  updateCountdown2027(now)
   const [h, m, s = 0] = time.match(/\d+/g).map(Number)
   const clockEl = document.querySelector('.clock')
   if (clockEl) {
@@ -344,12 +345,134 @@ function clock() {
     clockEl.style.setProperty('--m', m * 6 + s / 10 + 'deg')
   }
 }
+const NY_TARGET_MS = Date.parse('2027-01-01T00:00:00+06:00')
+let nyConfettiFrame = 0
+
+function updateCountdown2027(now = new Date()) {
+  const diff = NY_TARGET_MS - now.getTime()
+  const headlineEl = document.querySelector('[data-ny-headline]')
+  const timerRow = document.querySelector('[data-ny-timer-row]')
+  if (diff <= 0) {
+    document.querySelectorAll('[data-ny-countdown]').forEach((el) => {
+      el.textContent = 'Happy New Year 2027! Wishing you a bold year from Khagrachari.'
+    })
+    if (headlineEl) headlineEl.textContent = 'Happy New Year'
+    if (timerRow) timerRow.hidden = true
+    return
+  }
+  const totalSec = Math.floor(diff / 1000)
+  const days = Math.floor(totalSec / 86400)
+  const hours = Math.floor((totalSec % 86400) / 3600)
+  const minutes = Math.floor((totalSec % 3600) / 60)
+  const seconds = totalSec % 60
+  const label = `${num(days)}d ${num(hours)}h ${num(minutes)}m ${num(seconds)}s until 2027 (BST)`
+  document.querySelectorAll('[data-ny-countdown]').forEach((el) => {
+    el.textContent = label
+  })
+  const setVal = (sel, val) => {
+    const el = document.querySelector(sel)
+    if (el) el.textContent = num(val)
+  }
+  setVal('[data-ny-d]', days)
+  setVal('[data-ny-h]', hours)
+  setVal('[data-ny-m]', minutes)
+  setVal('[data-ny-s]', seconds)
+  if (headlineEl) headlineEl.textContent = 'Season’s Greetings & Warm Wishes for'
+  if (timerRow) timerRow.hidden = false
+}
+
+function getNyRecipient() {
+  const input = document.querySelector('[data-ny-name]')
+  return (input?.value || '').trim()
+}
+
+function buildNyMessage(recipient) {
+  return `${recipient ? `Dear ${recipient},\n\n` : ''}Happy New Year 2027 from Studio Dynasty!\n\nThank you for creating, collaborating, and trusting us. May 2027 bring bold ideas, clear direction, and lasting legacy.\n\n— Shujan Bikash Tripura\nKhagrachari, Bangladesh`
+}
+
+function buildNyShareUrl(recipient) {
+  const base = location.href.split('#')[0]
+  return recipient ? `${base}#2027?to=${encodeURIComponent(recipient)}` : `${base}#2027`
+}
+
+function syncNyPersonalization() {
+  const name = getNyRecipient()
+  const salutation = document.querySelector('[data-ny-salutation]')
+  if (salutation) salutation.textContent = name ? `Dear ${name},` : 'Dear Friends, Clients & Creators,'
+  const wa = document.querySelector('[data-ny-wa]')
+  if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(buildNyMessage(name))}`
+}
+
+function launchConfetti() {
+  const canvas = document.querySelector('.ny-canvas')
+  if (!canvas || reduced.matches) return
+  cancelAnimationFrame(nyConfettiFrame)
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  canvas.width = Math.floor(innerWidth * dpr)
+  canvas.height = Math.floor(innerHeight * dpr)
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.scale(dpr, dpr)
+  const colors = ['#ff542f', '#fff2a9', '#006a4e', '#f42a41', '#f7f4ec', '#ddff65']
+  const pieces = Array.from({ length: 110 }, (_, i) => ({
+    x: innerWidth * (0.15 + Math.random() * 0.7),
+    y: innerHeight * (0.28 + Math.random() * 0.14),
+    vx: (Math.random() - 0.5) * 14,
+    vy: -(7 + Math.random() * 11),
+    size: 5 + Math.random() * 8,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: colors[i % colors.length],
+    circle: i % 4 === 0,
+  }))
+  const start = performance.now()
+  const step = (now) => {
+    const elapsed = now - start
+    ctx.clearRect(0, 0, innerWidth, innerHeight)
+    const alpha = Math.max(0, 1 - Math.max(0, elapsed - 2200) / 1400)
+    ctx.globalAlpha = alpha
+    let alive = false
+    for (const p of pieces) {
+      p.x += p.vx
+      p.y += p.vy
+      p.vy += 0.28
+      p.vx *= 0.992
+      p.rot += p.vrot
+      if (p.y < innerHeight + 40 && alpha > 0.01) alive = true
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.rot)
+      ctx.fillStyle = p.color
+      if (p.circle) {
+        ctx.beginPath()
+        ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2)
+        ctx.fill()
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6)
+      }
+      ctx.restore()
+    }
+    if (alive && elapsed < 3800) {
+      nyConfettiFrame = requestAnimationFrame(step)
+    } else {
+      ctx.clearRect(0, 0, innerWidth, innerHeight)
+    }
+  }
+  nyConfettiFrame = requestAnimationFrame(step)
+}
+
+function setNyStatus(msg) {
+  const el = document.querySelector('[data-ny-status]')
+  if (el) el.textContent = msg
+}
+
 clock()
 const clockTimer = setInterval(clock, 1000)
 const weatherTimer = setInterval(() => loadWeather(false), 15 * 60 * 1000)
 window.addEventListener('pagehide', () => {
   clearInterval(clockTimer)
   clearInterval(weatherTimer)
+  cancelAnimationFrame(nyConfettiFrame)
 })
 
 const entrances = new IntersectionObserver((entries) => {
@@ -465,9 +588,11 @@ function render(initial = false) {
   entrances.disconnect()
   viewer.close()
   lastHash = location.hash
-  const rawRoute = lastHash.slice(1) || 'work'
+  const rawRouteFull = lastHash.slice(1) || 'work'
+  const [rawRoute, rawQuery = ''] = rawRouteFull.split('?')
   const isHomeAnchor = rawRoute === 'services' || rawRoute === 'weather'
   const route = isHomeAnchor ? 'work' : rawRoute
+  const nyRecipient = route === '2027' ? new URLSearchParams(rawQuery).get('to') || '' : ''
   const idx = projects.findIndex((p) => route === 'case/' + p.id)
   if (page === 'contact') unsent = Object.fromEntries(new FormData(main.querySelector('form')))
   const from = page
@@ -483,8 +608,10 @@ function render(initial = false) {
   document.querySelectorAll('nav a').forEach((el) => {
     const activeHash = isHomeAnchor
       ? '#' + rawRoute
-      : '#' + (['about', 'contact'].includes(page) ? page : 'work')
-    if (el.hash === activeHash) el.setAttribute('aria-current', 'page')
+      : page === '2027'
+        ? ''
+        : '#' + (['about', 'contact'].includes(page) ? page : 'work')
+    if (activeHash && el.hash === activeHash) el.setAttribute('aria-current', 'page')
     else el.removeAttribute('aria-current')
   })
   let name
@@ -512,6 +639,12 @@ function render(initial = false) {
       for (const [key, value] of Object.entries(unsent ?? {}))
         main.querySelector('form').elements.namedItem(key).value = value
       name = 'Inquiries'
+      break
+    case '2027':
+      main.innerHTML = greeting2027(nyRecipient)
+      updateCountdown2027()
+      setTimeout(launchConfetti, 220)
+      name = '2027 Greetings'
       break
     default:
       main.innerHTML =
@@ -692,9 +825,36 @@ document.addEventListener('click', (e) => {
     writeStorage(TEMP_UNIT_KEY, weatherState.unit)
     renderWeather()
   }
+  if ('nyConfetti' in d) {
+    launchConfetti()
+    setNyStatus('Happy New Year 2027 from Studio Dynasty!')
+  }
+  if (d.nyPalette) {
+    const poster = document.getElementById('ny-poster')
+    if (poster) poster.dataset.nyTheme = d.nyPalette
+    document.querySelectorAll('[data-ny-palette]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.nyPalette === d.nyPalette))
+    })
+  }
+  if ('nyCopyLink' in d) {
+    const url = buildNyShareUrl(getNyRecipient())
+    navigator.clipboard
+      ?.writeText(url)
+      .then(() => setNyStatus('Shareable 2027 greeting link copied!'))
+      .catch(() => setNyStatus(url))
+  }
+  if ('nyCopyMsg' in d) {
+    const msg = buildNyMessage(getNyRecipient())
+    navigator.clipboard
+      ?.writeText(msg)
+      .then(() => setNyStatus('2027 greeting message copied — ready to paste!'))
+      .catch(() => setNyStatus('Highlight and copy your greeting above.'))
+  }
+  if ('nyPrint' in d) window.print()
 })
 main.addEventListener('input', (e) => {
   if (e.target.matches('.lab input')) refreshProof(e.target)
+  if (e.target.matches('[data-ny-name]')) syncNyPersonalization()
 })
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.metaKey || e.ctrlKey || e.target.matches('input,select,textarea')) return

@@ -50,6 +50,10 @@ html[data-theme='dark'] {
   --voices-fg: #ffe3ee;
   --postcard-bg: #191815;
   --postcard-fg: #f7f4ec;
+  --ny-band-bg: #ff542f;
+  --ny-band-fg: #14110f;
+  --ny-band-btn-bg: #14110f;
+  --ny-band-btn-fg: #fff2a9;
   --margin: 2.35vw;
   --head: clamp(92px, 12svh, 138px);
   --ease: cubic-bezier(0.18, 0.78, 0.16, 1);
@@ -82,6 +86,10 @@ html[data-theme='light'] {
   --voices-fg: #1a1316;
   --postcard-bg: #fffdf6;
   --postcard-fg: #141210;
+  --ny-band-bg: #141210;
+  --ny-band-fg: #fff2a9;
+  --ny-band-btn-bg: #ff542f;
+  --ny-band-btn-fg: #14110f;
   background: var(--surface);
 }
 * {
@@ -2079,6 +2087,381 @@ body[data-page='work'] :is(.start, .folder, .invite)::before {
 }
 .contact-social {
   margin-top: 1.2em;
+}
+/* 2027 New Year Greeting Band & Interactive Card Page */
+.ny-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6em 4vw;
+  padding: 3.4vw var(--margin);
+  background: var(--ny-band-bg);
+  color: var(--ny-band-fg);
+}
+.ny-band-main h2 {
+  font-size: clamp(36px, 5vw, 82px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+.ny-band-copy {
+  margin-top: 0.55em;
+  font: 600 clamp(14px, 1.15vw, 18px) / 1.4 Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+.ny-band-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0.78em 1.35em;
+  background: var(--ny-band-btn-bg);
+  color: var(--ny-band-btn-fg);
+  border: 2px solid var(--ny-band-btn-bg);
+  font: 400 clamp(16px, 1.2vw, 21px) / 1 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease);
+}
+.ny-band-cta:hover {
+  transform: translateY(-2px);
+}
+.ny-page {
+  position: relative;
+  padding: 2vw var(--margin) 5vw;
+}
+.ny-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+.ny-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8em 2em;
+  margin-bottom: 2vw;
+}
+.ny-top-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+  font: 600 clamp(12px, 0.95vw, 15px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.ny-poster {
+  --card-bg: #111110;
+  --card-fg: #fff2a9;
+  --card-accent: #ff542f;
+  --card-border: #fff2a933;
+  background: var(--card-bg);
+  color: var(--card-fg);
+  border: 2px solid var(--card-border);
+  padding: clamp(24px, 4.5vw, 68px);
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+}
+.ny-poster[data-ny-theme='vermilion'] {
+  --card-bg: #ff542f;
+  --card-fg: #14110f;
+  --card-accent: #fff2a9;
+  --card-border: #14110f38;
+}
+.ny-poster[data-ny-theme='cream'] {
+  --card-bg: #f6f2e8;
+  --card-fg: #141210;
+  --card-accent: #d83e1f;
+  --card-border: #14121030;
+}
+.ny-poster-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6em 2em;
+  padding-bottom: 1.2em;
+  border-bottom: 1px solid var(--card-border);
+  font: 600 clamp(11px, 0.9vw, 14px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ny-poster-center {
+  text-align: center;
+  max-width: 72ch;
+  margin: 0 auto;
+}
+.ny-salutation {
+  font: 700 clamp(20px, 2.2vw, 34px) / 1.25 Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--card-accent);
+  overflow-wrap: anywhere;
+}
+.ny-poster[data-ny-theme='vermilion'] .ny-salutation {
+  color: var(--card-fg);
+}
+.ny-year-wrap {
+  margin: 1.1em 0;
+}
+.ny-year-kicker {
+  display: block;
+  font: 600 clamp(12px, 1.05vw, 16px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  margin-bottom: 0.25em;
+}
+.ny-year {
+  margin: 0;
+  height: auto !important;
+  overflow: visible !important;
+  font: 400 clamp(84px, 18vw, 260px) / 0.88 Anton, Impact, sans-serif;
+  letter-spacing: -0.03em;
+}
+.ny-message {
+  margin: 1.3em auto 0;
+  max-width: 56ch;
+  font: 450 clamp(16px, 1.4vw, 22px) / 1.55 Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  opacity: 0.92;
+}
+.ny-timer-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  text-align: center;
+}
+.ny-timer-row > div {
+  padding: 1.4em 0.6em;
+  border-left: 1px solid var(--card-border);
+}
+.ny-timer-row > div:first-child {
+  border-left: 0;
+}
+.ny-timer-row strong {
+  display: block;
+  font: 400 clamp(32px, 4.6vw, 72px) / 0.96 Anton, Impact, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.ny-timer-row span {
+  display: block;
+  margin-top: 0.35em;
+  font: 600 clamp(11px, 0.85vw, 13px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.ny-timer-row[hidden] {
+  display: none;
+}
+.ny-wishes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2em;
+}
+.ny-wish {
+  padding-top: 1.1em;
+  border-top: 2px solid currentColor;
+}
+.ny-wish span {
+  display: block;
+  font: 600 12px Archivo, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+  margin-bottom: 0.6em;
+}
+.ny-wish h3 {
+  font: 400 clamp(22px, 2vw, 32px) / 1.04 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 0.45em;
+}
+.ny-wish p {
+  font: 400 clamp(14px, 1.08vw, 17px) / 1.5 Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.84;
+}
+.ny-poster-sign {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2em 2em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--card-border);
+}
+.ny-sig {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.ny-sig-mark {
+  width: clamp(42px, 4vw, 56px);
+  height: auto;
+  flex-shrink: 0;
+}
+.ny-sig strong {
+  display: block;
+  font: 400 clamp(20px, 1.8vw, 28px) / 1.08 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+}
+.ny-sig span,
+.ny-sig-links span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 500 clamp(13px, 1vw, 15px) / 1.45 Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.82;
+}
+.ny-sig-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2em;
+}
+.ny-customizer {
+  margin-top: 2.6vw;
+  padding: 2.2em 0 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  display: grid;
+  gap: 1.6em;
+}
+.ny-cust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2em 4vw;
+  align-items: end;
+}
+.ny-field span,
+.ny-label {
+  display: block;
+  font: 600 clamp(12px, 0.9vw, 13.5px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-bottom: 0.6em;
+}
+.ny-field input {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  padding: 0.55em 0;
+  font: 600 clamp(17px, 1.4vw, 22px) Archivo, Arial, sans-serif;
+}
+.ny-field input:focus {
+  outline: none;
+  border-bottom-color: currentColor;
+}
+.ny-palette-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.2em;
+}
+.ny-palette-btns button {
+  min-height: 44px;
+  padding: 0 0.2em;
+  font: 600 clamp(13px, 1vw, 15px) Archivo, Arial, sans-serif;
+  letter-spacing: 0.04em;
+  opacity: 0.58;
+  border-bottom: 2px solid transparent;
+}
+.ny-palette-btns button:hover,
+.ny-palette-btns button[aria-pressed='true'] {
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+.ny-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em 2em;
+}
+.ny-btn-primary {
+  min-height: 48px;
+  padding: 0.7em 1.35em;
+  background: var(--accent);
+  color: #14110f;
+  font: 400 clamp(16px, 1.2vw, 20px) / 1 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  transition: transform 0.2s var(--ease);
+}
+.ny-btn-primary:hover {
+  transform: translateY(-2px);
+}
+.ny-status {
+  min-height: 1.4em;
+  font: 500 clamp(13px, 1vw, 15px) Archivo, Arial, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+@media (max-width: 760px) {
+  .ny-band {
+    padding: 10vw var(--margin);
+  }
+  .ny-band-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ny-timer-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ny-timer-row > div:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--card-border);
+  }
+  .ny-timer-row > div:nth-child(4) {
+    border-top: 1px solid var(--card-border);
+  }
+  .ny-wishes,
+  .ny-cust-grid {
+    grid-template-columns: 1fr;
+  }
+  .ny-sig-links {
+    align-items: flex-start;
+  }
+  .ny-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media print {
+  header,
+  .ny-topbar,
+  .ny-customizer,
+  .ny-canvas,
+  .studio-foot,
+  footer {
+    display: none !important;
+  }
+  body,
+  .ny-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .ny-poster {
+    border: 0 !important;
+    min-height: 100vh;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
 .weather-grid {
   display: grid;
@@ -6257,6 +6640,7 @@ const studioFoot = () => `<div class="studio-foot">
   <div class="studio-foot-top">
     <span data-live-datetime class="live-foot-time"></span>
     <div class="studio-foot-links">
+      <a href="#2027">2027 Greeting</a>
       <a href="https://www.facebook.com/shujantri" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Studio Site</a>
@@ -6285,6 +6669,14 @@ function homeSpreads() {
     <p class="copy">We build distinctive brands, thoughtful digital experiences and creative content for people ready to make their mark. Brand identity · Graphic design · Web design · YouTube and social creative.</p>
     ${aboutLink}
   </div><a href="#about" class="snapshot" aria-label="Read more about Shujan Bikash Tripura">${img('shujan', 'Shujan Bikash Tripura seated at his Studio Dynasty desk with a monitor and cinema camera.')}${smile}</a></section>
+  <section class="ny-band" aria-label="2027 New Year greeting from Studio Dynasty">
+    <div class="ny-band-main">
+      <span class="sec-kicker">New Year Edition · Khagrachari, Bangladesh ${bdFlag}</span>
+      <h2>Greetings for 2027</h2>
+      <p class="ny-band-copy" data-ny-countdown>Counting down to 2027 in Bangladesh…</p>
+    </div>
+    <a class="ny-band-cta" href="#2027">Open 2027 Greeting Card ${jump}</a>
+  </section>
   <section class="pillars" aria-label="Studio principles">
     ${pillars.map(([n, title, text]) => `<div class="pillar"><span class="pillar-num">${n}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}
   </section>
@@ -6495,6 +6887,112 @@ function contact() {
     </div>
   </div>
  </article><footer><a href="#index">${grid} Full archive</a>${aboutLink}</footer>${studioFoot()}`
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function greeting2027(recipient = '') {
+  const safeName = escapeHtml(recipient.trim())
+  const greetingLine = safeName ? `Dear ${safeName},` : 'Dear Friends, Clients & Creators,'
+  const waText = encodeURIComponent(
+    `${safeName ? `Dear ${recipient.trim()},\n\n` : ''}Happy New Year 2027 from Studio Dynasty!\n\nWishing you bold ideas, clear creative direction, and a year that leaves a lasting legacy.\n\n— Shujan Bikash Tripura\nKhagrachari, Bangladesh`,
+  )
+  return `<section class="ny-page" aria-label="2027 New Year Greeting Card from Studio Dynasty">
+  <canvas class="ny-canvas" aria-hidden="true"></canvas>
+  <div class="ny-topbar">
+    <a href="#work" class="back">${arr} Return to work</a>
+    <span class="ny-top-meta">Khagrachari, Bangladesh ${bdFlag} · <span data-ny-countdown>New Year 2027</span></span>
+  </div>
+
+  <article class="ny-poster" data-ny-theme="gold" id="ny-poster">
+    <div class="ny-poster-head">
+      <span>Studio Dynasty · New Year Edition</span>
+      <span>Where vision becomes legacy</span>
+    </div>
+
+    <div class="ny-poster-center">
+      <p class="ny-salutation" data-ny-salutation>${greetingLine}</p>
+      <div class="ny-year-wrap" aria-label="2027">
+        <span class="ny-year-kicker" data-ny-headline>Season’s Greetings &amp; Warm Wishes for</span>
+        <h1 class="ny-year">2027</h1>
+      </div>
+      <p class="ny-message">
+        Thank you for creating, collaborating, and trusting Studio Dynasty through every frame, identity, and digital launch. As we step into 2027 from the hills of Khagrachari, may this new year bring fearless ideas, sharp clarity, meaningful growth, and work that truly lasts.
+      </p>
+    </div>
+
+    <div class="ny-timer-row" data-ny-timer-row aria-live="off">
+      <div><strong data-ny-d>00</strong><span>Days</span></div>
+      <div><strong data-ny-h>00</strong><span>Hours</span></div>
+      <div><strong data-ny-m>00</strong><span>Minutes</span></div>
+      <div><strong data-ny-s>00</strong><span>Seconds</span></div>
+    </div>
+
+    <div class="ny-wishes">
+      <div class="ny-wish">
+        <span>01 /</span>
+        <h3>Bold Identity</h3>
+        <p>Ideas that stand unmistakable across every screen, shelf, and story.</p>
+      </div>
+      <div class="ny-wish">
+        <span>02 /</span>
+        <h3>Creative Momentum</h3>
+        <p>Consistent craft, fresh energy, and meaningful partnerships all year long.</p>
+      </div>
+      <div class="ny-wish">
+        <span>03 /</span>
+        <h3>Lasting Legacy</h3>
+        <p>Building brands and digital experiences people remember well beyond 2027.</p>
+      </div>
+    </div>
+
+    <div class="ny-poster-sign">
+      <div class="ny-sig">
+        <img src="${markSvg('#ff542f', '#141210')}" alt="" width="56" height="56" class="ny-sig-mark" />
+        <div>
+          <strong>Shujan Bikash Tripura</strong>
+          <span>Founder, Studio Dynasty · Khagrachari, Bangladesh ${bdFlag}</span>
+        </div>
+      </div>
+      <div class="ny-sig-links">
+        <span>+880 1857-777749</span>
+        <span>${email}</span>
+      </div>
+    </div>
+  </article>
+
+  <section class="ny-customizer" aria-label="Personalize and share your 2027 greeting card">
+    <div class="ny-cust-grid">
+      <label class="ny-field">
+        <span>Personalize card for</span>
+        <input type="text" maxlength="60" placeholder="Enter a name or team…" value="${safeName}" data-ny-name autocomplete="off" />
+      </label>
+      <div class="ny-palettes" role="group" aria-label="Card ink palette">
+        <span class="ny-label">Poster palette</span>
+        <div class="ny-palette-btns">
+          <button type="button" data-ny-palette="gold" aria-pressed="true">Obsidian &amp; Gold</button>
+          <button type="button" data-ny-palette="vermilion" aria-pressed="false">Vermilion Press</button>
+          <button type="button" data-ny-palette="cream" aria-pressed="false">Archival Cream</button>
+        </div>
+      </div>
+    </div>
+    <div class="ny-actions">
+      <button type="button" class="ny-btn-primary" data-ny-confetti>Celebrate 2027</button>
+      <button type="button" class="action" data-ny-copy-link>Copy share link ${jump}</button>
+      <button type="button" class="action" data-ny-copy-msg>Copy greeting text</button>
+      <a class="action" data-ny-wa href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp ${jump}</a>
+      <button type="button" class="action" data-ny-print>Print / Save PDF</button>
+    </div>
+    <p class="ny-status" data-ny-status role="status" aria-live="polite"></p>
+  </section>
+</section>${studioFoot()}`
 }
 
 
@@ -6837,6 +7335,7 @@ function clock() {
   document.querySelectorAll('[data-live-datetime]').forEach((el) => {
     el.textContent = `${greeting} · ${date} · ${time} BST`
   })
+  updateCountdown2027(now)
   const [h, m, s = 0] = time.match(/\d+/g).map(Number)
   const clockEl = document.querySelector('.clock')
   if (clockEl) {
@@ -6844,12 +7343,134 @@ function clock() {
     clockEl.style.setProperty('--m', m * 6 + s / 10 + 'deg')
   }
 }
+const NY_TARGET_MS = Date.parse('2027-01-01T00:00:00+06:00')
+let nyConfettiFrame = 0
+
+function updateCountdown2027(now = new Date()) {
+  const diff = NY_TARGET_MS - now.getTime()
+  const headlineEl = document.querySelector('[data-ny-headline]')
+  const timerRow = document.querySelector('[data-ny-timer-row]')
+  if (diff <= 0) {
+    document.querySelectorAll('[data-ny-countdown]').forEach((el) => {
+      el.textContent = 'Happy New Year 2027! Wishing you a bold year from Khagrachari.'
+    })
+    if (headlineEl) headlineEl.textContent = 'Happy New Year'
+    if (timerRow) timerRow.hidden = true
+    return
+  }
+  const totalSec = Math.floor(diff / 1000)
+  const days = Math.floor(totalSec / 86400)
+  const hours = Math.floor((totalSec % 86400) / 3600)
+  const minutes = Math.floor((totalSec % 3600) / 60)
+  const seconds = totalSec % 60
+  const label = `${num(days)}d ${num(hours)}h ${num(minutes)}m ${num(seconds)}s until 2027 (BST)`
+  document.querySelectorAll('[data-ny-countdown]').forEach((el) => {
+    el.textContent = label
+  })
+  const setVal = (sel, val) => {
+    const el = document.querySelector(sel)
+    if (el) el.textContent = num(val)
+  }
+  setVal('[data-ny-d]', days)
+  setVal('[data-ny-h]', hours)
+  setVal('[data-ny-m]', minutes)
+  setVal('[data-ny-s]', seconds)
+  if (headlineEl) headlineEl.textContent = 'Season’s Greetings & Warm Wishes for'
+  if (timerRow) timerRow.hidden = false
+}
+
+function getNyRecipient() {
+  const input = document.querySelector('[data-ny-name]')
+  return (input?.value || '').trim()
+}
+
+function buildNyMessage(recipient) {
+  return `${recipient ? `Dear ${recipient},\n\n` : ''}Happy New Year 2027 from Studio Dynasty!\n\nThank you for creating, collaborating, and trusting us. May 2027 bring bold ideas, clear direction, and lasting legacy.\n\n— Shujan Bikash Tripura\nKhagrachari, Bangladesh`
+}
+
+function buildNyShareUrl(recipient) {
+  const base = location.href.split('#')[0]
+  return recipient ? `${base}#2027?to=${encodeURIComponent(recipient)}` : `${base}#2027`
+}
+
+function syncNyPersonalization() {
+  const name = getNyRecipient()
+  const salutation = document.querySelector('[data-ny-salutation]')
+  if (salutation) salutation.textContent = name ? `Dear ${name},` : 'Dear Friends, Clients & Creators,'
+  const wa = document.querySelector('[data-ny-wa]')
+  if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(buildNyMessage(name))}`
+}
+
+function launchConfetti() {
+  const canvas = document.querySelector('.ny-canvas')
+  if (!canvas || reduced.matches) return
+  cancelAnimationFrame(nyConfettiFrame)
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  canvas.width = Math.floor(innerWidth * dpr)
+  canvas.height = Math.floor(innerHeight * dpr)
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  ctx.scale(dpr, dpr)
+  const colors = ['#ff542f', '#fff2a9', '#006a4e', '#f42a41', '#f7f4ec', '#ddff65']
+  const pieces = Array.from({ length: 110 }, (_, i) => ({
+    x: innerWidth * (0.15 + Math.random() * 0.7),
+    y: innerHeight * (0.28 + Math.random() * 0.14),
+    vx: (Math.random() - 0.5) * 14,
+    vy: -(7 + Math.random() * 11),
+    size: 5 + Math.random() * 8,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.22,
+    color: colors[i % colors.length],
+    circle: i % 4 === 0,
+  }))
+  const start = performance.now()
+  const step = (now) => {
+    const elapsed = now - start
+    ctx.clearRect(0, 0, innerWidth, innerHeight)
+    const alpha = Math.max(0, 1 - Math.max(0, elapsed - 2200) / 1400)
+    ctx.globalAlpha = alpha
+    let alive = false
+    for (const p of pieces) {
+      p.x += p.vx
+      p.y += p.vy
+      p.vy += 0.28
+      p.vx *= 0.992
+      p.rot += p.vrot
+      if (p.y < innerHeight + 40 && alpha > 0.01) alive = true
+      ctx.save()
+      ctx.translate(p.x, p.y)
+      ctx.rotate(p.rot)
+      ctx.fillStyle = p.color
+      if (p.circle) {
+        ctx.beginPath()
+        ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2)
+        ctx.fill()
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6)
+      }
+      ctx.restore()
+    }
+    if (alive && elapsed < 3800) {
+      nyConfettiFrame = requestAnimationFrame(step)
+    } else {
+      ctx.clearRect(0, 0, innerWidth, innerHeight)
+    }
+  }
+  nyConfettiFrame = requestAnimationFrame(step)
+}
+
+function setNyStatus(msg) {
+  const el = document.querySelector('[data-ny-status]')
+  if (el) el.textContent = msg
+}
+
 clock()
 const clockTimer = setInterval(clock, 1000)
 const weatherTimer = setInterval(() => loadWeather(false), 15 * 60 * 1000)
 window.addEventListener('pagehide', () => {
   clearInterval(clockTimer)
   clearInterval(weatherTimer)
+  cancelAnimationFrame(nyConfettiFrame)
 })
 
 const entrances = new IntersectionObserver((entries) => {
@@ -6965,9 +7586,11 @@ function render(initial = false) {
   entrances.disconnect()
   viewer.close()
   lastHash = location.hash
-  const rawRoute = lastHash.slice(1) || 'work'
+  const rawRouteFull = lastHash.slice(1) || 'work'
+  const [rawRoute, rawQuery = ''] = rawRouteFull.split('?')
   const isHomeAnchor = rawRoute === 'services' || rawRoute === 'weather'
   const route = isHomeAnchor ? 'work' : rawRoute
+  const nyRecipient = route === '2027' ? new URLSearchParams(rawQuery).get('to') || '' : ''
   const idx = projects.findIndex((p) => route === 'case/' + p.id)
   if (page === 'contact') unsent = Object.fromEntries(new FormData(main.querySelector('form')))
   const from = page
@@ -6983,8 +7606,10 @@ function render(initial = false) {
   document.querySelectorAll('nav a').forEach((el) => {
     const activeHash = isHomeAnchor
       ? '#' + rawRoute
-      : '#' + (['about', 'contact'].includes(page) ? page : 'work')
-    if (el.hash === activeHash) el.setAttribute('aria-current', 'page')
+      : page === '2027'
+        ? ''
+        : '#' + (['about', 'contact'].includes(page) ? page : 'work')
+    if (activeHash && el.hash === activeHash) el.setAttribute('aria-current', 'page')
     else el.removeAttribute('aria-current')
   })
   let name
@@ -7012,6 +7637,12 @@ function render(initial = false) {
       for (const [key, value] of Object.entries(unsent ?? {}))
         main.querySelector('form').elements.namedItem(key).value = value
       name = 'Inquiries'
+      break
+    case '2027':
+      main.innerHTML = greeting2027(nyRecipient)
+      updateCountdown2027()
+      setTimeout(launchConfetti, 220)
+      name = '2027 Greetings'
       break
     default:
       main.innerHTML =
@@ -7192,9 +7823,36 @@ document.addEventListener('click', (e) => {
     writeStorage(TEMP_UNIT_KEY, weatherState.unit)
     renderWeather()
   }
+  if ('nyConfetti' in d) {
+    launchConfetti()
+    setNyStatus('Happy New Year 2027 from Studio Dynasty!')
+  }
+  if (d.nyPalette) {
+    const poster = document.getElementById('ny-poster')
+    if (poster) poster.dataset.nyTheme = d.nyPalette
+    document.querySelectorAll('[data-ny-palette]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.nyPalette === d.nyPalette))
+    })
+  }
+  if ('nyCopyLink' in d) {
+    const url = buildNyShareUrl(getNyRecipient())
+    navigator.clipboard
+      ?.writeText(url)
+      .then(() => setNyStatus('Shareable 2027 greeting link copied!'))
+      .catch(() => setNyStatus(url))
+  }
+  if ('nyCopyMsg' in d) {
+    const msg = buildNyMessage(getNyRecipient())
+    navigator.clipboard
+      ?.writeText(msg)
+      .then(() => setNyStatus('2027 greeting message copied — ready to paste!'))
+      .catch(() => setNyStatus('Highlight and copy your greeting above.'))
+  }
+  if ('nyPrint' in d) window.print()
 })
 main.addEventListener('input', (e) => {
   if (e.target.matches('.lab input')) refreshProof(e.target)
+  if (e.target.matches('[data-ny-name]')) syncNyPersonalization()
 })
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.metaKey || e.ctrlKey || e.target.matches('input,select,textarea')) return

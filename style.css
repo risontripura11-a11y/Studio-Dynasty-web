@@ -25,6 +25,10 @@ html[data-theme='dark'] {
   --voices-fg: #ffe3ee;
   --postcard-bg: #191815;
   --postcard-fg: #f7f4ec;
+  --ny-band-bg: #ff542f;
+  --ny-band-fg: #14110f;
+  --ny-band-btn-bg: #14110f;
+  --ny-band-btn-fg: #fff2a9;
   --margin: 2.35vw;
   --head: clamp(92px, 12svh, 138px);
   --ease: cubic-bezier(0.18, 0.78, 0.16, 1);
@@ -57,6 +61,10 @@ html[data-theme='light'] {
   --voices-fg: #1a1316;
   --postcard-bg: #fffdf6;
   --postcard-fg: #141210;
+  --ny-band-bg: #141210;
+  --ny-band-fg: #fff2a9;
+  --ny-band-btn-bg: #ff542f;
+  --ny-band-btn-fg: #14110f;
   background: var(--surface);
 }
 * {

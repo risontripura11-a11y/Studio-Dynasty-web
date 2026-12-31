@@ -85,6 +85,7 @@ const studioFoot = () => `<div class="studio-foot">
   <div class="studio-foot-top">
     <span data-live-datetime class="live-foot-time"></span>
     <div class="studio-foot-links">
+      <a href="#2027">2027 Greeting</a>
       <a href="https://www.facebook.com/shujantri" target="_blank" rel="noopener noreferrer">Facebook</a>
       <a href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Studio Site</a>
@@ -113,6 +114,14 @@ function homeSpreads() {
     <p class="copy">We build distinctive brands, thoughtful digital experiences and creative content for people ready to make their mark. Brand identity · Graphic design · Web design · YouTube and social creative.</p>
     ${aboutLink}
   </div><a href="#about" class="snapshot" aria-label="Read more about Shujan Bikash Tripura">${img('shujan', 'Shujan Bikash Tripura seated at his Studio Dynasty desk with a monitor and cinema camera.')}${smile}</a></section>
+  <section class="ny-band" aria-label="2027 New Year greeting from Studio Dynasty">
+    <div class="ny-band-main">
+      <span class="sec-kicker">New Year Edition · Khagrachari, Bangladesh ${bdFlag}</span>
+      <h2>Greetings for 2027</h2>
+      <p class="ny-band-copy" data-ny-countdown>Counting down to 2027 in Bangladesh…</p>
+    </div>
+    <a class="ny-band-cta" href="#2027">Open 2027 Greeting Card ${jump}</a>
+  </section>
   <section class="pillars" aria-label="Studio principles">
     ${pillars.map(([n, title, text]) => `<div class="pillar"><span class="pillar-num">${n}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}
   </section>
@@ -323,4 +332,110 @@ function contact() {
     </div>
   </div>
  </article><footer><a href="#index">${grid} Full archive</a>${aboutLink}</footer>${studioFoot()}`
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+function greeting2027(recipient = '') {
+  const safeName = escapeHtml(recipient.trim())
+  const greetingLine = safeName ? `Dear ${safeName},` : 'Dear Friends, Clients & Creators,'
+  const waText = encodeURIComponent(
+    `${safeName ? `Dear ${recipient.trim()},\n\n` : ''}Happy New Year 2027 from Studio Dynasty!\n\nWishing you bold ideas, clear creative direction, and a year that leaves a lasting legacy.\n\n— Shujan Bikash Tripura\nKhagrachari, Bangladesh`,
+  )
+  return `<section class="ny-page" aria-label="2027 New Year Greeting Card from Studio Dynasty">
+  <canvas class="ny-canvas" aria-hidden="true"></canvas>
+  <div class="ny-topbar">
+    <a href="#work" class="back">${arr} Return to work</a>
+    <span class="ny-top-meta">Khagrachari, Bangladesh ${bdFlag} · <span data-ny-countdown>New Year 2027</span></span>
+  </div>
+
+  <article class="ny-poster" data-ny-theme="gold" id="ny-poster">
+    <div class="ny-poster-head">
+      <span>Studio Dynasty · New Year Edition</span>
+      <span>Where vision becomes legacy</span>
+    </div>
+
+    <div class="ny-poster-center">
+      <p class="ny-salutation" data-ny-salutation>${greetingLine}</p>
+      <div class="ny-year-wrap" aria-label="2027">
+        <span class="ny-year-kicker" data-ny-headline>Season’s Greetings &amp; Warm Wishes for</span>
+        <h1 class="ny-year">2027</h1>
+      </div>
+      <p class="ny-message">
+        Thank you for creating, collaborating, and trusting Studio Dynasty through every frame, identity, and digital launch. As we step into 2027 from the hills of Khagrachari, may this new year bring fearless ideas, sharp clarity, meaningful growth, and work that truly lasts.
+      </p>
+    </div>
+
+    <div class="ny-timer-row" data-ny-timer-row aria-live="off">
+      <div><strong data-ny-d>00</strong><span>Days</span></div>
+      <div><strong data-ny-h>00</strong><span>Hours</span></div>
+      <div><strong data-ny-m>00</strong><span>Minutes</span></div>
+      <div><strong data-ny-s>00</strong><span>Seconds</span></div>
+    </div>
+
+    <div class="ny-wishes">
+      <div class="ny-wish">
+        <span>01 /</span>
+        <h3>Bold Identity</h3>
+        <p>Ideas that stand unmistakable across every screen, shelf, and story.</p>
+      </div>
+      <div class="ny-wish">
+        <span>02 /</span>
+        <h3>Creative Momentum</h3>
+        <p>Consistent craft, fresh energy, and meaningful partnerships all year long.</p>
+      </div>
+      <div class="ny-wish">
+        <span>03 /</span>
+        <h3>Lasting Legacy</h3>
+        <p>Building brands and digital experiences people remember well beyond 2027.</p>
+      </div>
+    </div>
+
+    <div class="ny-poster-sign">
+      <div class="ny-sig">
+        <img src="${markSvg('#ff542f', '#141210')}" alt="" width="56" height="56" class="ny-sig-mark" />
+        <div>
+          <strong>Shujan Bikash Tripura</strong>
+          <span>Founder, Studio Dynasty · Khagrachari, Bangladesh ${bdFlag}</span>
+        </div>
+      </div>
+      <div class="ny-sig-links">
+        <span>+880 1857-777749</span>
+        <span>${email}</span>
+      </div>
+    </div>
+  </article>
+
+  <section class="ny-customizer" aria-label="Personalize and share your 2027 greeting card">
+    <div class="ny-cust-grid">
+      <label class="ny-field">
+        <span>Personalize card for</span>
+        <input type="text" maxlength="60" placeholder="Enter a name or team…" value="${safeName}" data-ny-name autocomplete="off" />
+      </label>
+      <div class="ny-palettes" role="group" aria-label="Card ink palette">
+        <span class="ny-label">Poster palette</span>
+        <div class="ny-palette-btns">
+          <button type="button" data-ny-palette="gold" aria-pressed="true">Obsidian &amp; Gold</button>
+          <button type="button" data-ny-palette="vermilion" aria-pressed="false">Vermilion Press</button>
+          <button type="button" data-ny-palette="cream" aria-pressed="false">Archival Cream</button>
+        </div>
+      </div>
+    </div>
+    <div class="ny-actions">
+      <button type="button" class="ny-btn-primary" data-ny-confetti>Celebrate 2027</button>
+      <button type="button" class="action" data-ny-copy-link>Copy share link ${jump}</button>
+      <button type="button" class="action" data-ny-copy-msg>Copy greeting text</button>
+      <a class="action" data-ny-wa href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp ${jump}</a>
+      <button type="button" class="action" data-ny-print>Print / Save PDF</button>
+    </div>
+    <p class="ny-status" data-ny-status role="status" aria-live="polite"></p>
+  </section>
+</section>${studioFoot()}`
 }
