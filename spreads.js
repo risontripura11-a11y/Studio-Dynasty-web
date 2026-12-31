@@ -89,8 +89,6 @@ const studioFoot = () => `<div class="studio-foot">
       <a href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Studio Site</a>
       <a href="https://sujantripurabd.xyz" target="_blank" rel="noopener noreferrer">Founder</a>
-      <a href="/download-html" download="studio-dynasty-portfolio.html">Download HTML</a>
-      <a href="/download-zip" download="studio-dynasty-portfolio.zip">Download ZIP</a>
     </div>
   </div>
   <p class="studio-copy">© 2026 Studio Dynasty. All rights reserved. All visual identities, graphics, web designs, and digital content showcased herein are the exclusive intellectual property of Studio Dynasty (founded by Shujan Bikash Tripura) and may not be reproduced, distributed, or used without prior written permission.</p>
