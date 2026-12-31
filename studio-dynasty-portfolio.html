@@ -50,10 +50,6 @@ html[data-theme='dark'] {
   --voices-fg: #ffe3ee;
   --postcard-bg: #191815;
   --postcard-fg: #f7f4ec;
-  --focus-bg: #ff542f;
-  --focus-fg: #14110f;
-  --focus-btn-bg: #14110f;
-  --focus-btn-fg: #fff2a9;
   --margin: 2.35vw;
   --head: clamp(92px, 12svh, 138px);
   --ease: cubic-bezier(0.18, 0.78, 0.16, 1);
@@ -86,10 +82,6 @@ html[data-theme='light'] {
   --voices-fg: #1a1316;
   --postcard-bg: #fffdf6;
   --postcard-fg: #141210;
-  --focus-bg: #141210;
-  --focus-fg: #fff2a9;
-  --focus-btn-bg: #ff542f;
-  --focus-btn-fg: #14110f;
   background: var(--surface);
 }
 * {
@@ -2087,127 +2079,6 @@ body[data-page='work'] :is(.start, .folder, .invite)::before {
 }
 .contact-social {
   margin-top: 1.2em;
-}
-.start-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.2em 2em;
-  margin-top: 1.6em;
-}
-.start-actions .action {
-  margin-top: 0;
-}
-.site-focus-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  min-height: 48px;
-  padding: 0.7em 1.25em;
-  background: var(--focus-btn-bg);
-  color: var(--focus-btn-fg);
-  border: 2px solid var(--focus-btn-bg);
-  font: 400 clamp(16px, 1.2vw, 21px) / 1 Anton, Impact, sans-serif;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
-}
-.start .site-focus-cta {
-  background: var(--color);
-  color: var(--surface);
-  border-color: var(--color);
-}
-body[data-page='about'] .site-focus-cta {
-  background: var(--bg);
-  color: var(--surface);
-  border-color: var(--bg);
-}
-.site-focus-cta:hover {
-  transform: translateY(-2px);
-}
-.site-focus-cta .up {
-  width: 0.7em;
-  height: 0.7em;
-}
-.site-focus {
-  padding: 5.5vw var(--margin);
-  background: var(--focus-bg);
-  color: var(--focus-fg);
-  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-}
-.site-focus-url {
-  display: flex !important;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4em;
-  width: 100%;
-  margin: 0.15em 0 0.45em;
-  padding-bottom: 0.22em;
-  border-bottom: 2px solid currentColor;
-  font: 400 clamp(30px, 6.6vw, 118px) / 0.96 Anton, Impact, sans-serif;
-  letter-spacing: -0.025em;
-  text-transform: lowercase;
-  overflow-wrap: anywhere;
-  transition: opacity 0.25s var(--ease);
-}
-.site-focus-url:hover {
-  opacity: 0.88;
-}
-.site-focus-url .up {
-  width: 0.62em;
-  height: 0.62em;
-  flex-shrink: 0;
-}
-.site-focus-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.4em 3vw;
-  margin-top: 1.6em;
-}
-.site-focus-bar p {
-  font: 500 clamp(16px, 1.3vw, 22px) / 1.45 Archivo, Arial, sans-serif;
-  text-transform: none;
-  letter-spacing: -0.015em;
-  max-width: 52ch;
-}
-.site-focus-link {
-  margin-top: 1.2em;
-  display: inline-flex !important;
-  align-items: center;
-  gap: 0.45em;
-  font: 700 clamp(20px, 2.25vw, 38px) / 1.15 Archivo, Arial, sans-serif;
-  letter-spacing: -0.03em;
-  text-transform: none;
-  border-bottom: 2px solid currentColor;
-  padding-bottom: 0.12em;
-  overflow-wrap: anywhere;
-}
-.invite-contact a {
-  display: inline;
-  min-height: 0;
-  border-bottom: 1px solid currentColor;
-}
-.invite-contact a:hover {
-  opacity: 0.8;
-}
-@media (max-width: 700px) {
-  .site-focus {
-    padding: 12vw var(--margin);
-  }
-  .site-focus-url {
-    font-size: clamp(26px, 8.6vw, 48px);
-  }
-  .site-focus-cta {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .start-actions {
-    gap: 1em;
-  }
 }
 .weather-grid {
   display: grid;
@@ -6405,28 +6276,17 @@ const invitation = (bio = false) => `<section class="invite">
     </div>
     <button data-top>Return to top ↑</button>
   </div>
-  <p class="invite-contact">+880 1857-777749 · ${email} · <a href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes</a> · Studio Dynasty — Where vision becomes legacy.</p>
+  <p class="invite-contact">+880 1857-777749 · ${email} · Studio Dynasty — Where vision becomes legacy.</p>
 </section>${studioFoot()}`
 function homeSpreads() {
   return `<section class="start spread"><div data-enter>
     <span class="start-kicker"><strong data-live-greeting class="kicker-greeting">Welcome</strong> · Independent creative studio · Khagrachari, Bangladesh ${bdFlag} · Working worldwide</span>
     <h2 class="big">Ideas deserve an identity that leaves a mark.</h2>
     <p class="copy">We build distinctive brands, thoughtful digital experiences and creative content for people ready to make their mark. Brand identity · Graphic design · Web design · YouTube and social creative.</p>
-    <div class="start-actions">
-      <a href="https://studiodynastybd.homes" class="site-focus-cta" target="_blank" rel="noopener noreferrer">Visit studiodynastybd.homes ${jump}</a>
-      ${aboutLink}
-    </div>
+    ${aboutLink}
   </div><a href="#about" class="snapshot" aria-label="Read more about Shujan Bikash Tripura">${img('shujan', 'Shujan Bikash Tripura seated at his Studio Dynasty desk with a monitor and cinema camera.')}${smile}</a></section>
   <section class="pillars" aria-label="Studio principles">
     ${pillars.map(([n, title, text]) => `<div class="pillar"><span class="pillar-num">${n}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}
-  </section>
-  <section class="site-focus" aria-label="Official Studio Dynasty website">
-    <span class="sec-kicker">Official website / Direct destination ${bdFlag}</span>
-    <a class="site-focus-url" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
-    <div class="site-focus-bar">
-      <p>Explore the official home of Studio Dynasty — brand identity systems, creative direction, web design, and direct project inquiries.</p>
-      <a class="site-focus-cta" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Open website ${jump}</a>
-    </div>
   </section>
   <section class="shelf spread">
     <h2 class="wide" data-enter>${lettering('In print')}</h2>
@@ -6547,7 +6407,6 @@ function about() {
       <p>I’m Shujan Bikash Tripura, founder of Studio Dynasty, based in Khagrachari, Bangladesh. I work with creators, entrepreneurs and growing businesses to turn ideas into clear, memorable visual identities and digital experiences.</p>
       <p>My approach is collaborative and practical: understand the story, find the right creative direction, refine the details and deliver assets you can confidently use.</p>
       <div class="invite-actions">
-        <a class="site-focus-cta" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
         <a class="action" href="#contact">Start a project ${jump}</a>
         <a class="action" href="https://sujantripurabd.xyz" target="_blank" rel="noopener noreferrer">Founder site ${jump}</a>
         <a class="action" href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube ${jump}</a>
@@ -6591,10 +6450,10 @@ function contact() {
       <div><button data-copy="address" class="action">Copy email</button><span role="status"></span></div>
       <a class="whatsapp" href="https://wa.me/8801857777749" target="_blank" rel="noopener noreferrer">WhatsApp ${whatsapp}</a>
       <div><button data-copy="whatsapp" class="action">Copy WhatsApp</button><span role="status"></span></div>
-      <a class="site-focus-link" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
       <div class="invite-actions contact-social">
         <a class="action" href="https://www.facebook.com/shujantri" target="_blank" rel="noopener noreferrer">Facebook ${jump}</a>
         <a class="action" href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube ${jump}</a>
+        <a class="action" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Website ${jump}</a>
       </div>
       <p class="sample">Khagrachari, Bangladesh ${bdFlag} · Working worldwide</p>
     </div>

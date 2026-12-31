@@ -106,28 +106,17 @@ const invitation = (bio = false) => `<section class="invite">
     </div>
     <button data-top>Return to top ↑</button>
   </div>
-  <p class="invite-contact">+880 1857-777749 · ${email} · <a href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes</a> · Studio Dynasty — Where vision becomes legacy.</p>
+  <p class="invite-contact">+880 1857-777749 · ${email} · Studio Dynasty — Where vision becomes legacy.</p>
 </section>${studioFoot()}`
 function homeSpreads() {
   return `<section class="start spread"><div data-enter>
     <span class="start-kicker"><strong data-live-greeting class="kicker-greeting">Welcome</strong> · Independent creative studio · Khagrachari, Bangladesh ${bdFlag} · Working worldwide</span>
     <h2 class="big">Ideas deserve an identity that leaves a mark.</h2>
     <p class="copy">We build distinctive brands, thoughtful digital experiences and creative content for people ready to make their mark. Brand identity · Graphic design · Web design · YouTube and social creative.</p>
-    <div class="start-actions">
-      <a href="https://studiodynastybd.homes" class="site-focus-cta" target="_blank" rel="noopener noreferrer">Visit studiodynastybd.homes ${jump}</a>
-      ${aboutLink}
-    </div>
+    ${aboutLink}
   </div><a href="#about" class="snapshot" aria-label="Read more about Shujan Bikash Tripura">${img('shujan', 'Shujan Bikash Tripura seated at his Studio Dynasty desk with a monitor and cinema camera.')}${smile}</a></section>
   <section class="pillars" aria-label="Studio principles">
     ${pillars.map(([n, title, text]) => `<div class="pillar"><span class="pillar-num">${n}</span><h3>${title}</h3><p>${text}</p></div>`).join('')}
-  </section>
-  <section class="site-focus" aria-label="Official Studio Dynasty website">
-    <span class="sec-kicker">Official website / Direct destination ${bdFlag}</span>
-    <a class="site-focus-url" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
-    <div class="site-focus-bar">
-      <p>Explore the official home of Studio Dynasty — brand identity systems, creative direction, web design, and direct project inquiries.</p>
-      <a class="site-focus-cta" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Open website ${jump}</a>
-    </div>
   </section>
   <section class="shelf spread">
     <h2 class="wide" data-enter>${lettering('In print')}</h2>
@@ -248,7 +237,6 @@ function about() {
       <p>I’m Shujan Bikash Tripura, founder of Studio Dynasty, based in Khagrachari, Bangladesh. I work with creators, entrepreneurs and growing businesses to turn ideas into clear, memorable visual identities and digital experiences.</p>
       <p>My approach is collaborative and practical: understand the story, find the right creative direction, refine the details and deliver assets you can confidently use.</p>
       <div class="invite-actions">
-        <a class="site-focus-cta" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
         <a class="action" href="#contact">Start a project ${jump}</a>
         <a class="action" href="https://sujantripurabd.xyz" target="_blank" rel="noopener noreferrer">Founder site ${jump}</a>
         <a class="action" href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube ${jump}</a>
@@ -292,10 +280,10 @@ function contact() {
       <div><button data-copy="address" class="action">Copy email</button><span role="status"></span></div>
       <a class="whatsapp" href="https://wa.me/8801857777749" target="_blank" rel="noopener noreferrer">WhatsApp ${whatsapp}</a>
       <div><button data-copy="whatsapp" class="action">Copy WhatsApp</button><span role="status"></span></div>
-      <a class="site-focus-link" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">studiodynastybd.homes ${jump}</a>
       <div class="invite-actions contact-social">
         <a class="action" href="https://www.facebook.com/shujantri" target="_blank" rel="noopener noreferrer">Facebook ${jump}</a>
         <a class="action" href="https://www.youtube.com/@tripurasujanbd" target="_blank" rel="noopener noreferrer">YouTube ${jump}</a>
+        <a class="action" href="https://studiodynastybd.homes" target="_blank" rel="noopener noreferrer">Website ${jump}</a>
       </div>
       <p class="sample">Khagrachari, Bangladesh ${bdFlag} · Working worldwide</p>
     </div>
