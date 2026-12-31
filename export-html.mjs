@@ -50,7 +50,7 @@ for (const [urlKey, dataUri] of Object.entries(imageDataUris)) {
 }
 
 // Escape any closing </script> sequences safely inside inline JS
-jsBundle = jsBundle.replace(/<a href="\/download-html"[^>]*>Download HTML<\/a>\s*/g, '')
+jsBundle = jsBundle.replace(/<a href="\/download-(?:html|zip)"[^>]*>Download (?:HTML|ZIP)<\/a>\s*/g, '')
 jsBundle = jsBundle.replace(/<\/script/gi, '<\\/script')
 
 let html = await readFile(join(root, 'index.html'), 'utf8')

@@ -46,10 +46,12 @@ try {
   // No public attachment assets present.
 }
 
-try {
-  await copyFile(join(root, 'studio-dynasty-portfolio.html'), join(distDir, 'studio-dynasty-portfolio.html'))
-} catch {
-  // Export file not yet generated.
+for (const exportFile of ['studio-dynasty-portfolio.html', 'studio-dynasty-portfolio.zip']) {
+  try {
+    await copyFile(join(root, exportFile), join(distDir, exportFile))
+  } catch {
+    // Export file not yet generated.
+  }
 }
 
 console.log(`Built static site to dist/ (${staticFiles.length} root files, ${copiedImages + copiedPublic} images)`)

@@ -12,10 +12,11 @@ const contentTypes = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
+  '.zip': 'application/zip',
 }
 
 const allowedFilePattern =
-  /^(?:index\.html|studio-dynasty-portfolio\.html|mark\.svg|[\w-]+\.(?:css|js)|images\/[\w-]+\.(?:webp|jpg|jpeg|png)|src\/assets\/images\/[\w-]+\.(?:webp|jpg|jpeg|png)|assets\/aistudio\/[\w.-]+\.(?:webp|jpg|jpeg|png)|fonts\/[\w-]+\.woff2)$/
+  /^(?:index\.html|studio-dynasty-portfolio\.(?:html|zip)|mark\.svg|[\w-]+\.(?:css|js)|images\/[\w-]+\.(?:webp|jpg|jpeg|png)|src\/assets\/images\/[\w-]+\.(?:webp|jpg|jpeg|png)|assets\/aistudio\/[\w.-]+\.(?:webp|jpg|jpeg|png)|fonts\/[\w-]+\.woff2)$/
 
 const rootDir = process.cwd()
 const distDir = join(rootDir, 'dist')
@@ -52,12 +53,15 @@ const server = createServer(async (req, res) => {
     return
   }
 
-  const isDownload = pathname === '/download-html'
-  const file = isDownload
+  const isHtmlDownload = pathname === '/download-html'
+  const isZipDownload = pathname === '/download-zip'
+  const file = isHtmlDownload
     ? 'studio-dynasty-portfolio.html'
-    : pathname === '/'
-      ? 'index.html'
-      : pathname.slice(1)
+    : isZipDownload
+      ? 'studio-dynasty-portfolio.zip'
+      : pathname === '/'
+        ? 'index.html'
+        : pathname.slice(1)
   if (!allowedFilePattern.test(file)) {
     res.writeHead(404)
     res.end()
@@ -74,8 +78,10 @@ const server = createServer(async (req, res) => {
       'Content-Type': contentTypes[extname(file)] || 'application/octet-stream',
       'Content-Length': data.byteLength,
     }
-    if (isDownload) {
+    if (isHtmlDownload) {
       headers['Content-Disposition'] = 'attachment; filename="studio-dynasty-portfolio.html"'
+    } else if (isZipDownload) {
+      headers['Content-Disposition'] = 'attachment; filename="studio-dynasty-portfolio.zip"'
     }
     res.writeHead(200, headers)
     if (req.method === 'HEAD') {
